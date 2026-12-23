@@ -103,7 +103,9 @@ class FreefallViewModel(application: Application) : AndroidViewModel(application
 
     private val _githubUpdateRepo = MutableStateFlow(
         appContext.getSharedPreferences("freefall_github_update", android.content.Context.MODE_PRIVATE)
-            .getString("repo", "").orEmpty()
+            .getString("repo", null)
+            ?.takeIf { it.isNotBlank() }
+            ?: com.example.domain.remote.GitHubUpdateChecker.DEFAULT_GITHUB_UPDATE_REPO
     )
     val githubUpdateRepo: StateFlow<String> = _githubUpdateRepo.asStateFlow()
 
@@ -115,6 +117,9 @@ class FreefallViewModel(application: Application) : AndroidViewModel(application
 
     private val _githubUpdateMessage = MutableStateFlow<String?>(null)
     val githubUpdateMessage: StateFlow<String?> = _githubUpdateMessage.asStateFlow()
+
+    private val _dismissedGitHubUpdateTag = MutableStateFlow<String?>(null)
+    val dismissedGitHubUpdateTag: StateFlow<String?> = _dismissedGitHubUpdateTag.asStateFlow()
 
     private val _permissions = MutableStateFlow(PermissionStatusHelper.inspect(appContext))
     val permissions: StateFlow<PermissionSnapshot> = _permissions.asStateFlow()
@@ -174,6 +179,8 @@ class FreefallViewModel(application: Application) : AndroidViewModel(application
             }
         }
         restorePersistentServices()
+        checkRemotePolicy(showFeedback = false)
+        checkGitHubUpdate(silent = true)
     }
 
     fun restorePersistentServices() {
@@ -431,9 +438,14 @@ class FreefallViewModel(application: Application) : AndroidViewModel(application
     }
 
     fun previewAgentCursor() {
-        com.example.platform.overlay.AgentCursorOverlay.runDemoTour(appContext) {
-            postBanner("Enable Accessibility or Floating Overlay in Permissions to see the AI cursor over apps.")
-        }
+        com.example.platform.overlay.CursorShowcaseRunner.runYouTubeSubscribeShowcase(
+            context = appContext,
+            scope = viewModelScope,
+            onStatus = { msg -> postBanner(msg) },
+            onUnavailable = {
+                postBanner("Enable Accessibility or Floating Overlay in Permissions to watch the YouTube cursor test.")
+            },
+        )
     }
 
     fun openAccessibilitySettings() {
@@ -521,21 +533,29 @@ class FreefallViewModel(application: Application) : AndroidViewModel(application
         postBanner(if (clean.isEmpty()) "GitHub update repo cleared." else "Saved GitHub repo: $clean")
     }
 
-    fun checkGitHubUpdate(repoOverride: String? = null) {
+    fun checkGitHubUpdate(repoOverride: String? = null, silent: Boolean = false) {
         val target = (repoOverride ?: _githubUpdateRepo.value).trim()
         if (target.isBlank() || _isCheckingGitHubUpdate.value) return
         viewModelScope.launch {
             _isCheckingGitHubUpdate.value = true
-            _githubUpdateMessage.value = null
+            if (!silent) _githubUpdateMessage.value = null
             val res = container.gitHubUpdateChecker.checkForUpdate(target)
             res.onSuccess { info ->
                 _githubUpdateInfo.value = info
-                _githubUpdateMessage.value = info?.message ?: "You are on the latest version."
+                if (info != null || !silent) {
+                    _githubUpdateMessage.value = info?.message ?: "You are on the latest version."
+                }
             }.onFailure { err ->
-                _githubUpdateMessage.value = "Update check failed: ${err.message}"
+                if (!silent) {
+                    _githubUpdateMessage.value = "Update check failed: ${err.message}"
+                }
             }
             _isCheckingGitHubUpdate.value = false
         }
+    }
+
+    fun dismissGitHubUpdatePopup() {
+        _dismissedGitHubUpdateTag.value = _githubUpdateInfo.value?.latestTag
     }
 
     fun shutDownServicesOnTamper() {

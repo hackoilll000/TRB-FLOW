@@ -445,7 +445,7 @@ fun OfflineVoiceAndStyleCard(
                     Text("3D Cursor Style", style = MaterialTheme.typography.titleSmall)
                 }
                 TextButton(onClick = onPreviewCursor) {
-                    Text("Preview")
+                    Text("Test Cursor")
                 }
             }
 

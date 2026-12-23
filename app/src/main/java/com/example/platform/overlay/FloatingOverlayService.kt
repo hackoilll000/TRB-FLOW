@@ -203,10 +203,10 @@ class FloatingOverlayService : Service() {
         }
 
         controlsRow.addView(voiceBtn)
-        controlsRow.addView(actionBtn("Preview AI Cursor", "#00E5D1") {
+        controlsRow.addView(actionBtn("Test Cursor (YT)", "#00E5D1") {
             expanded = false
             controlsRow.visibility = View.GONE
-            AgentCursorOverlay.runDemoTour(this)
+            CursorShowcaseRunner.runYouTubeSubscribeShowcase(this, scope)
         })
         controlsRow.addView(actionBtn("Open TRB Flow", "#F1F5F9") {
             expanded = false

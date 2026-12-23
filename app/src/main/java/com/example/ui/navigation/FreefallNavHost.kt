@@ -130,6 +130,7 @@ fun FreefallAppShell(
     val isCheckingGitHubUpdate by viewModel.isCheckingGitHubUpdate.collectAsStateWithLifecycle()
     val githubUpdateInfo by viewModel.githubUpdateInfo.collectAsStateWithLifecycle()
     val githubUpdateMessage by viewModel.githubUpdateMessage.collectAsStateWithLifecycle()
+    val dismissedGitHubUpdateTag by viewModel.dismissedGitHubUpdateTag.collectAsStateWithLifecycle()
     val showBetaDialogFromSettings = remember { androidx.compose.runtime.mutableStateOf(false) }
 
     val snackbarHostState = remember { SnackbarHostState() }
@@ -161,24 +162,6 @@ fun FreefallAppShell(
         return
     }
 
-    // 1.5. Direct GitHub update blocking gate (when a newer version tag is detected on the configured repo)
-    githubUpdateInfo?.takeIf { it.updateRequired }?.let { update ->
-        com.example.ui.components.RemoteControlBlockingScreen(
-            evaluation = com.example.domain.remote.RemoteGateEvaluation(
-                mode = com.example.domain.remote.RemoteGateMode.FORCE_UPDATE,
-                title = "Update Available (${update.latestTag})",
-                message = update.message,
-                actionUrl = update.downloadUrl,
-                actionLabel = "Download Update from GitHub",
-            ),
-            isChecking = isCheckingGitHubUpdate,
-            onOpenUrl = viewModel::openExternalHttpsUrl,
-            onCheckAgain = { viewModel.checkGitHubUpdate() },
-            onExit = onExitApp,
-        )
-        return
-    }
-
     // 2. Beta Disclaimer & Terms & Conditions gate (first launch or updated terms version)
     if (settings.betaTermsAcceptedVersion < com.example.ui.components.CURRENT_BETA_TERMS_VERSION ||
         showBetaDialogFromSettings.value
@@ -186,6 +169,9 @@ fun FreefallAppShell(
         val reviewing = settings.betaTermsAcceptedVersion >= com.example.ui.components.CURRENT_BETA_TERMS_VERSION
         com.example.ui.components.BetaDisclaimerScreen(
             alreadyAccepted = reviewing,
+            onSubscribeChannel = {
+                viewModel.openExternalHttpsUrl(com.example.ui.screens.CREATOR_YOUTUBE_SUBSCRIBE_URL)
+            },
             onAccept = {
                 if (!reviewing) viewModel.acceptBetaTerms()
                 showBetaDialogFromSettings.value = false
@@ -201,6 +187,9 @@ fun FreefallAppShell(
         OnboardingScreen(
             permissions = permissions,
             settings = settings,
+            onSubscribeChannel = {
+                viewModel.openExternalHttpsUrl(com.example.ui.screens.CREATOR_YOUTUBE_SUBSCRIBE_URL)
+            },
             onRefreshPermissions = viewModel::refreshSystemStatus,
             onContinue = { viewModel.completeOnboarding() },
         )
@@ -329,6 +318,37 @@ fun FreefallAppShell(
                             onOpenUrl = viewModel::openExternalHttpsUrl,
                             onDismiss = viewModel::dismissUpdateBanner,
                             modifier = Modifier.widthIn(max = 720.dp),
+                        )
+                    }
+
+                    // Automatic Update Available Pop-Out Dialog (GitHub release or remote recommended update)
+                    val activeGitHubUpdate = githubUpdateInfo?.takeIf {
+                        it.updateRequired && it.latestTag != dismissedGitHubUpdateTag
+                    }
+                    if (activeGitHubUpdate != null) {
+                        com.example.ui.components.UpdateAvailablePopOutDialog(
+                            title = "Update Available",
+                            versionLabel = activeGitHubUpdate.latestTag,
+                            message = activeGitHubUpdate.message,
+                            downloadUrl = activeGitHubUpdate.downloadUrl,
+                            assetName = activeGitHubUpdate.assetName,
+                            onUpdateNow = { url ->
+                                viewModel.openExternalHttpsUrl(url)
+                                viewModel.dismissGitHubUpdatePopup()
+                            },
+                            onDismiss = viewModel::dismissGitHubUpdatePopup,
+                        )
+                    } else if (showBanner && optionalBanner != null && remotePolicyState.evaluation.actionUrl.isNotBlank()) {
+                        com.example.ui.components.UpdateAvailablePopOutDialog(
+                            title = "Update Recommended",
+                            versionLabel = "v${remotePolicyState.policy.latestVersionCode}",
+                            message = optionalBanner,
+                            downloadUrl = remotePolicyState.evaluation.actionUrl,
+                            onUpdateNow = { url ->
+                                viewModel.openExternalHttpsUrl(url)
+                                viewModel.dismissUpdateBanner()
+                            },
+                            onDismiss = viewModel::dismissUpdateBanner,
                         )
                     }
                     NavHost(

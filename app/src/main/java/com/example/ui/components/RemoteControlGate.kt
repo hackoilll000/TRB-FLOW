@@ -209,3 +209,84 @@ fun OptionalUpdateBanner(
         }
     }
 }
+
+/**
+ * Automatic non-blocking Pop-Out Update Recommendation Dialog shown when a newer release
+ * or recommended version is detected. Lets the user jump straight to download or snooze with "Later".
+ */
+@Composable
+fun UpdateAvailablePopOutDialog(
+    title: String,
+    versionLabel: String,
+    message: String,
+    downloadUrl: String,
+    assetName: String = "",
+    onUpdateNow: (String) -> Unit,
+    onDismiss: () -> Unit,
+) {
+    androidx.compose.material3.AlertDialog(
+        onDismissRequest = onDismiss,
+        icon = {
+            Box(
+                modifier = Modifier
+                    .size(52.dp)
+                    .clip(CircleShape)
+                    .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.16f)),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(
+                    imageVector = Icons.Filled.SystemUpdate,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.size(28.dp),
+                )
+            }
+        },
+        title = {
+            Text(
+                text = if (versionLabel.isNotBlank()) "$title ($versionLabel)" else title,
+                style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
+                textAlign = TextAlign.Center,
+            )
+        },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(
+                    text = message,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                if (assetName.isNotBlank()) {
+                    Surface(
+                        shape = RoundedCornerShape(10.dp),
+                        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                    ) {
+                        Text(
+                            text = "Package: $assetName",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                        )
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            Button(
+                onClick = { onUpdateNow(downloadUrl) },
+                enabled = downloadUrl.isNotBlank(),
+                modifier = Modifier.testTag("update_popout_confirm_button"),
+            ) {
+                Text("Update Now")
+            }
+        },
+        dismissButton = {
+            OutlinedButton(
+                onClick = onDismiss,
+                modifier = Modifier.testTag("update_popout_later_button"),
+            ) {
+                Text("Later")
+            }
+        },
+    )
+}

@@ -19,9 +19,11 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Science
 import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -37,9 +39,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.example.ui.theme.RiskLow
 import com.example.ui.theme.RiskMedium
 
 const val CURRENT_BETA_TERMS_VERSION = 1
@@ -51,10 +55,12 @@ const val CURRENT_BETA_TERMS_VERSION = 1
 @Composable
 fun BetaDisclaimerScreen(
     alreadyAccepted: Boolean = false,
+    onSubscribeChannel: () -> Unit = {},
     onAccept: () -> Unit,
     onExit: () -> Unit,
 ) {
     var checked by rememberSaveable { mutableStateOf(alreadyAccepted) }
+    var subscribedTapped by rememberSaveable { mutableStateOf(false) }
 
     Box(
         modifier = Modifier
@@ -111,10 +117,56 @@ fun BetaDisclaimerScreen(
                             style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
                         )
                         Text(
-                            text = "Terms & Conditions · TRB Flow Beta",
+                            text = "Terms & Conditions · TRB Flow Beta by AYUSH MONDAL",
                             style = MaterialTheme.typography.labelMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
+                    }
+                }
+
+                // Creator channel Subscribe invitation at first launch
+                Surface(
+                    shape = RoundedCornerShape(16.dp),
+                    color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                    border = BorderStroke(
+                        1.dp,
+                        if (subscribedTapped) RiskLow.copy(alpha = 0.5f) else Color(0xFFFF0000).copy(alpha = 0.4f),
+                    ),
+                ) {
+                    Column(
+                        modifier = Modifier.padding(14.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        Text(
+                            text = "Support the Creator · TRB FireOps",
+                            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                            color = MaterialTheme.colorScheme.onSurface,
+                        )
+                        Text(
+                            text = "Subscribe to @trbfireops on YouTube for tutorials, offline AI updates, and new TRB Flow builds.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                        Button(
+                            onClick = {
+                                subscribedTapped = true
+                                onSubscribeChannel()
+                            },
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = Color(0xFFFF0000),
+                                contentColor = Color.White,
+                            ),
+                            shape = RoundedCornerShape(50),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .testTag("first_launch_subscribe_button"),
+                        ) {
+                            Icon(Icons.Filled.PlayArrow, contentDescription = null, modifier = Modifier.size(18.dp))
+                            Text(
+                                text = if (subscribedTapped) " Opened YouTube (@trbfireops) ✓" else " Subscribe on YouTube (@trbfireops)",
+                                style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
+                            )
+                        }
                     }
                 }
 

@@ -25,6 +25,10 @@ import com.example.core.database.DownloadedModelEntity
 import com.example.core.diagnostics.DeviceHardwareSnapshot
 import com.example.domain.providers.LocalGgufRuntime
 import com.example.domain.providers.LocalOnDeviceProvider
+import com.example.domain.remote.GitHubUpdateChecker
+import com.example.platform.accessibility.FreefallAccessibilityService
+import com.example.platform.overlay.CursorShowcaseRunner
+import com.example.ui.screens.CREATOR_YOUTUBE_SUBSCRIBE_URL
 import org.robolectric.util.ReflectionHelpers
 import java.io.File
 
@@ -307,5 +311,41 @@ class TrbFlowCapabilitiesTest {
         assertFalse(LocalOnDeviceProvider.isActionRequest("what is gravity?"))
         assertFalse(LocalOnDeviceProvider.isActionRequest("how does Wi-Fi work?"))
         assertFalse(LocalOnDeviceProvider.isActionRequest("explain quantum physics"))
+    }
+
+    @Test
+    fun `youtube cursor showcase classifies Subscribe vs Subscribed safely`() {
+        assertEquals(
+            FreefallAccessibilityService.Companion.SubscribeMatch.SUBSCRIBE,
+            FreefallAccessibilityService.classifySubscribeNode("Subscribe", ""),
+        )
+        assertEquals(
+            FreefallAccessibilityService.Companion.SubscribeMatch.SUBSCRIBE,
+            FreefallAccessibilityService.classifySubscribeNode("", "Subscribe to TRB fireops"),
+        )
+        assertEquals(
+            FreefallAccessibilityService.Companion.SubscribeMatch.ALREADY_SUBSCRIBED,
+            FreefallAccessibilityService.classifySubscribeNode("Subscribed", ""),
+        )
+        assertEquals(
+            FreefallAccessibilityService.Companion.SubscribeMatch.ALREADY_SUBSCRIBED,
+            FreefallAccessibilityService.classifySubscribeNode("", "Unsubscribe from TRB fireops"),
+        )
+        assertEquals(
+            FreefallAccessibilityService.Companion.SubscribeMatch.NONE,
+            FreefallAccessibilityService.classifySubscribeNode("Watch video", "Channel card"),
+        )
+        assertEquals("TRB fireops", CursorShowcaseRunner.CHANNEL_SEARCH_QUERY)
+        assertTrue(CREATOR_YOUTUBE_SUBSCRIBE_URL.contains("@trbfireops"))
+        assertTrue(CREATOR_YOUTUBE_SUBSCRIBE_URL.contains("sub_confirmation=1"))
+    }
+
+    @Test
+    fun `github update checker detects newer release tags accurately`() {
+        assertTrue(GitHubUpdateChecker.isNewerVersion("v1.2.0", "1.0"))
+        assertTrue(GitHubUpdateChecker.isNewerVersion("2.0.1", "1.9.9"))
+        assertFalse(GitHubUpdateChecker.isNewerVersion("v1.0.0", "1.0"))
+        assertFalse(GitHubUpdateChecker.isNewerVersion("0.9.5", "1.0"))
+        assertTrue(GitHubUpdateChecker.DEFAULT_GITHUB_UPDATE_REPO.startsWith("https://github.com/"))
     }
 }

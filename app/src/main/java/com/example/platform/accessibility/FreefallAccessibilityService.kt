@@ -637,6 +637,141 @@ class FreefallAccessibilityService : AccessibilityService() {
     }
 
     /**
+     * Scans the active YouTube / browser window for the creator channel row and Subscribe CTA,
+     * animates the 3D cursor directly onto the Subscribe button, and taps it (never clicking Unsubscribe).
+     */
+    suspend fun performYouTubeSubscribeShowcase(
+        channelQuery: String = "TRB fireops",
+        handleSlug: String = "trbfireops",
+    ): ActionResult {
+        val start = System.currentTimeMillis()
+        val deadline = System.currentTimeMillis() + 3600L
+
+        fun findSubscribeOrChannel(root: AccessibilityNodeInfo): Pair<SubscribeMatch, AccessibilityNodeInfo?> {
+            var subscribeNode: AccessibilityNodeInfo? = null
+            var subscribedNode: AccessibilityNodeInfo? = null
+            var channelNode: AccessibilityNodeInfo? = null
+            val needle1 = channelQuery.lowercase()
+            val needle2 = handleSlug.lowercase()
+
+            fun walk(node: AccessibilityNodeInfo?, depth: Int) {
+                if (node == null || depth > 18) return
+                if (!node.isPassword) {
+                    val txt = node.text?.toString().orEmpty()
+                    val desc = node.contentDescription?.toString().orEmpty()
+                    val vid = node.viewIdResourceName.orEmpty()
+                    val cls = classifySubscribeNode(txt, desc, vid)
+                    val clickable = clickableAncestor(node, maxHops = 3)
+                    when (cls) {
+                        SubscribeMatch.SUBSCRIBE -> {
+                            if (clickable != null && subscribeNode == null) {
+                                subscribeNode = AccessibilityNodeInfo.obtain(clickable)
+                            }
+                        }
+                        SubscribeMatch.ALREADY_SUBSCRIBED -> {
+                            if (subscribedNode == null) {
+                                subscribedNode = AccessibilityNodeInfo.obtain(clickable ?: node)
+                            }
+                        }
+                        SubscribeMatch.NONE -> {
+                            val combined = "$txt $desc".lowercase()
+                            if (channelNode == null && clickable != null &&
+                                (combined.contains(needle1) || combined.contains(needle2)) &&
+                                !node.isEditable
+                            ) {
+                                channelNode = AccessibilityNodeInfo.obtain(clickable)
+                            }
+                        }
+                    }
+                }
+                for (i in 0 until node.childCount) {
+                    val child = node.getChild(i)
+                    walk(child, depth + 1)
+                    @Suppress("DEPRECATION")
+                    child?.recycle()
+                }
+            }
+
+            walk(root, 0)
+            return when {
+                subscribeNode != null -> {
+                    @Suppress("DEPRECATION")
+                    subscribedNode?.recycle()
+                    @Suppress("DEPRECATION")
+                    channelNode?.recycle()
+                    SubscribeMatch.SUBSCRIBE to subscribeNode
+                }
+                subscribedNode != null -> {
+                    @Suppress("DEPRECATION")
+                    channelNode?.recycle()
+                    SubscribeMatch.ALREADY_SUBSCRIBED to subscribedNode
+                }
+                else -> SubscribeMatch.NONE to channelNode
+            }
+        }
+
+        // Phase 1: Scan search results or channel page directly; open channel card if needed
+        var openedChannelOnce = false
+        while (System.currentTimeMillis() < deadline) {
+            val root = rootInActiveWindow
+            if (root != null) {
+                val (match, node) = findSubscribeOrChannel(root)
+                @Suppress("DEPRECATION")
+                root.recycle()
+                when (match) {
+                    SubscribeMatch.SUBSCRIBE -> if (node != null) {
+                        val rect = Rect()
+                        runCatching { node.getBoundsInScreen(rect) }
+                        val glideMs = moveCursorToNode(node, "Tap · Subscribe", ripple = true)
+                        delay((glideMs + 90L).coerceIn(280L, 650L))
+                        val clicked = node.performAction(AccessibilityNodeInfo.ACTION_CLICK)
+                        val ok = if (clicked) true else if (rect.width() > 0 && rect.height() > 0) {
+                            dispatchTap(rect.exactCenterX(), rect.exactCenterY(), 70L)
+                        } else false
+                        @Suppress("DEPRECATION")
+                        node.recycle()
+                        AgentCursorOverlay.showStatus(this, if (ok) "Subscribed to $channelQuery ✓" else "Subscribe tapped", 2400L)
+                        return result(ok, if (ok) "Subscribed to $channelQuery on YouTube!" else "Tapped Subscribe target.", start)
+                    }
+                    SubscribeMatch.ALREADY_SUBSCRIBED -> {
+                        if (node != null) {
+                            moveCursorToNode(node, "Already Subscribed ✓", ripple = true)
+                            @Suppress("DEPRECATION")
+                            node.recycle()
+                        }
+                        return result(true, "Already subscribed to $channelQuery ✓", start)
+                    }
+                    SubscribeMatch.NONE -> if (node != null && !openedChannelOnce) {
+                        openedChannelOnce = true
+                        val rect = Rect()
+                        runCatching { node.getBoundsInScreen(rect) }
+                        val glideMs = moveCursorToNode(node, "Open · $channelQuery", ripple = true)
+                        delay((glideMs + 80L).coerceIn(260L, 600L))
+                        val clicked = node.performAction(AccessibilityNodeInfo.ACTION_CLICK)
+                        if (!clicked && rect.width() > 0 && rect.height() > 0) {
+                            dispatchTap(rect.exactCenterX(), rect.exactCenterY(), 70L)
+                        }
+                        @Suppress("DEPRECATION")
+                        node.recycle()
+                        delay(1200L)
+                        continue
+                    } else {
+                        @Suppress("DEPRECATION")
+                        node?.recycle()
+                    }
+                }
+            }
+            delay(320L)
+        }
+        return ActionResult(
+            success = false,
+            message = "Opened YouTube search for $channelQuery; tap Subscribe if it stays off-screen.",
+            errorCode = ErrorCodes.OBSERVATION_STALE,
+            durationMs = System.currentTimeMillis() - start,
+        )
+    }
+
+    /**
      * Draws a vector stroke sketch on an open canvas/sketch/notes drawing screen using Accessibility gestures.
      * Returns null if the active screen does not appear to be a drawing canvas.
      */
@@ -1122,6 +1257,39 @@ class FreefallAccessibilityService : AccessibilityService() {
                 if (score > best) best = score
             }
             return best
+        }
+
+        enum class SubscribeMatch {
+            SUBSCRIBE,
+            ALREADY_SUBSCRIBED,
+            NONE,
+        }
+
+        fun classifySubscribeNode(
+            text: String,
+            contentDescription: String,
+            viewId: String = "",
+        ): SubscribeMatch {
+            val t = text.trim().lowercase()
+            val d = contentDescription.trim().lowercase()
+            val v = viewId.trim().lowercase()
+            if (t == "subscribed" ||
+                t.startsWith("subscribed ") ||
+                d.startsWith("subscribed") ||
+                t.contains("unsubscribe") ||
+                d.contains("unsubscribe")
+            ) {
+                return SubscribeMatch.ALREADY_SUBSCRIBED
+            }
+            if (t == "subscribe" ||
+                t == "subscribe to channel" ||
+                d == "subscribe" ||
+                d.startsWith("subscribe to ") ||
+                v.endsWith("subscribe_button")
+            ) {
+                return SubscribeMatch.SUBSCRIBE
+            }
+            return SubscribeMatch.NONE
         }
     }
 }

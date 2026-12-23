@@ -69,10 +69,16 @@ import com.example.data.preferences.AppSettings
 import com.example.platform.screen_capture.ScreenCaptureService
 import com.example.ui.theme.RiskLow
 
+import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+
 @Composable
 fun OnboardingScreen(
     permissions: PermissionSnapshot,
     settings: AppSettings,
+    onSubscribeChannel: () -> Unit = {},
     onRefreshPermissions: () -> Unit,
     onContinue: () -> Unit,
 ) {
@@ -157,7 +163,45 @@ fun OnboardingScreen(
                 )
             }
 
-            Spacer(modifier = Modifier.height(6.dp))
+            Surface(
+                shape = RoundedCornerShape(16.dp),
+                color = MaterialTheme.colorScheme.surfaceContainer,
+                border = BorderStroke(1.dp, Color(0xFFFF0000).copy(alpha = 0.40f)),
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Row(
+                    modifier = Modifier.padding(14.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        Text(
+                            text = "Official Channel · @trbfireops",
+                            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                        )
+                        Text(
+                            text = "Subscribe for TRB Flow tutorials & updates.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    Button(
+                        onClick = onSubscribeChannel,
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = Color(0xFFFF0000),
+                            contentColor = Color.White,
+                        ),
+                        shape = RoundedCornerShape(50),
+                        modifier = Modifier.testTag("onboarding_subscribe_button"),
+                    ) {
+                        Icon(Icons.Filled.PlayArrow, contentDescription = null, modifier = Modifier.size(16.dp))
+                        Spacer(modifier = Modifier.width(4.dp))
+                        Text("Subscribe", style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold))
+                    }
+                }
+            }
+
+            Spacer(modifier = Modifier.height(2.dp))
 
             Text(
                 text = "Permissions",

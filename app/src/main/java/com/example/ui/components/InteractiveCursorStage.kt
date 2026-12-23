@@ -706,7 +706,7 @@ fun InteractiveCursorStage(
                 ) {
                     Icon(Icons.Filled.NearMe, contentDescription = null, modifier = Modifier.size(15.dp))
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text("Over All Apps", style = MaterialTheme.typography.labelMedium)
+                    Text("Test Cursor (YT)", style = MaterialTheme.typography.labelMedium)
                 }
                 listOf("wifi" to "Wi-Fi", "settings" to "Settings", "feed" to "Scroll").forEach { (id, lbl) ->
                     Surface(

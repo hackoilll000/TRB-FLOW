@@ -127,7 +127,7 @@ fun MoreScreen(
                             .fillMaxWidth()
                             .testTag("more_cursor_preview_button"),
                     ) {
-                        Text("Preview AI Cursor Demo")
+                        Text("Test Cursor (YouTube Showcase)")
                     }
                 }
             }

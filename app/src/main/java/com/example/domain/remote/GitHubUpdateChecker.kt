@@ -44,12 +44,14 @@ class GitHubUpdateChecker(
                 sizeBytes = bestApk?.sizeBytes ?: 0L,
                 repoUrl = scan.repo.originalUrl,
                 updateRequired = true,
-                message = "Update available ($latestTag)! Please download and install the latest version from GitHub to continue using TRB Flow.",
+                message = "A newer release ($latestTag) of TRB Flow is available! Update now to get the latest offline AI fixes and cursor improvements.",
             )
         )
     }
 
     companion object {
+        const val DEFAULT_GITHUB_UPDATE_REPO = "https://github.com/hackoilll000/TRB-Flow"
+
         /** Compares version strings like "v1.2.3" vs "1.2.0" cleanly. */
         fun isNewerVersion(candidateTag: String, currentVersion: String): Boolean {
             val a = parseNumericParts(candidateTag)
