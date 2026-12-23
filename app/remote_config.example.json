@@ -1,0 +1,12 @@
+{
+  "facilityEnabled": true,
+  "minSupportedVersionCode": 1,
+  "latestVersionCode": 1,
+  "updateUrl": "https://example.com/releases/Freefall-latest.apk",
+  "disabledMessage": "Your facility has been turned off. You cannot use this app anymore until you install the latest update.",
+  "updateMessage": "A required update is available. Please install the latest version to continue using Freefall.",
+  "paywallEnabled": false,
+  "paywallMessage": "Free beta access has ended. Please update or activate access to continue using Freefall.",
+  "paywallUrl": "",
+  "bannerMessage": ""
+}

@@ -1,0 +1,6 @@
+TRB Flow is an offline-first Android AI mobile agent created by AYUSH MONDAL (TRB FireOps), featuring customizable multi-wake-word voice control (fire, ops, trb, teddy), on-device GGUF language models, background Vosk speech-to-text, a sculpted 3D AI cursor overlay, scoped-storage file/note creation, Gallery visual search, an 8x parallel HTTP Range turbo downloader, and a Universal Repository APK Scanner supporting GitHub, GitLab, and Codeberg.
+
+GitHub: https://github.com/hackoilll000
+YouTube: https://youtube.com/@trbfireops?sub_confirmation=1
+
+Requires Android 7.0 (API 24) or higher. No account or API key required for offline AI and voice control.

@@ -1,0 +1,6 @@
+{
+  "name": "TRB Flow",
+  "description": "TRB Flow by AYUSH MONDAL (TRB FireOps): Offline-first AI mobile agent with 3D voice cursor, web typing, online research, image download & drawing, camera/recorder control, customizable wake words (fire, ops, trb, teddy), and GGUF model manager.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,7 @@
+- TRB Flow Beta v1.0 with offline GGUF AI inference and Vosk multi-wake-word voice control
+- Original 3D AI arrow cursor (Aurora 3D, Obsidian Chrome, Nova Reticle)
+- 8x parallel turbo downloader with resume, speed, and ETA
+- Visual home-screen app launch and Quick Settings voice tile
+- Beta Disclaimer, Remote Policy Gate, GitHub Update Detector, and APK Integrity Guard
+- Universal Repository APK Scanner (GitHub, GitLab, Codeberg)
+- Credits & YouTube Subscribe button (@trbfireops) by AYUSH MONDAL
