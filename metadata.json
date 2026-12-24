@@ -1,6 +1,6 @@
 {
   "name": "TRB Flow",
-  "description": "TRB Flow by AYUSH MONDAL (TRB FireOps): Offline-first AI mobile agent with 3D voice cursor, web typing, online research, image download & drawing, camera/recorder control, customizable wake words (fire, ops, trb, teddy), and GGUF model manager.",
+  "description": "TRB Flow by Ayush Mondal (TRB FireOps / @trbfireops): Free 100% offline OpenAI Skydive alternative for Android with local GGUF LLMs (llama.cpp), offline Vosk voice control, 3D AI cursor, ZArchiver coder, 8x downloader, and universal APK scanner.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

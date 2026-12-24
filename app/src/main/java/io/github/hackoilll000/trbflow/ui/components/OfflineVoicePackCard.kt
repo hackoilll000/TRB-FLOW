@@ -9,9 +9,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.CloudDownload
 import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.RecordVoiceOver
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -26,6 +24,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import io.github.hackoilll000.trbflow.domain.voice.OfflineVoicePackSpec
 import io.github.hackoilll000.trbflow.domain.voice.OfflineVoicePackState
+import io.github.hackoilll000.trbflow.ui.theme.TrbIcons
 
 @Composable
 fun OfflineVoicePackCard(
@@ -38,7 +37,7 @@ fun OfflineVoicePackCard(
     TrbSectionCard(
         title = "Offline Vosk Voice Packs",
         subtitle = "Download once inside app for 100% offline Hinglish, Hindi & English voice-to-action.",
-        icon = Icons.Filled.RecordVoiceOver,
+        icon = TrbIcons.RecordVoiceOver,
     ) {
         Text(
             text = state.statusText,
@@ -104,7 +103,7 @@ fun OfflineVoicePackCard(
                                     onClick = { onDownload(pack) },
                                     enabled = !state.isDownloading,
                                 ) {
-                                    Icon(Icons.Filled.CloudDownload, contentDescription = null)
+                                    Icon(TrbIcons.CloudDownload, contentDescription = null)
                                     Text(" Get")
                                 }
                             }

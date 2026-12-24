@@ -26,6 +26,11 @@
     <!-- Subtle haptic feedback -->
     <uses-permission android:name="android.permission.VIBRATE" />
 
+    <!-- Optional hardware features so emulators/tablets without virtual audio-in never hide or reject the APK -->
+    <uses-feature android:name="android.hardware.microphone" android:required="false" />
+    <uses-feature android:name="android.hardware.faketouch" android:required="false" />
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+
     <!-- Explicitly block unnecessary high-risk permissions from transitive dependencies -->
     <uses-permission android:name="android.permission.READ_SMS" tools:node="remove" tools:ignore="ProtectedPermissions,PermissionImpliesUnsupportedChromeOsHardware" />
     <uses-permission android:name="android.permission.RECEIVE_SMS" tools:node="remove" tools:ignore="ProtectedPermissions,PermissionImpliesUnsupportedChromeOsHardware" />

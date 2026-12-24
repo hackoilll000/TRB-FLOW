@@ -1,1 +1,1 @@
-Offline AI Android assistant, local GGUF LLM, Vosk voice control & 3D AI cursor
+Offline OpenAI Skydive alternative for Android — local GGUF, Vosk & 3D cursor

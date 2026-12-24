@@ -4,6 +4,14 @@ import android.app.Application
 import android.content.Intent
 import android.os.Looper
 import android.provider.Settings
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasScrollAction
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollToNode
 import androidx.test.core.app.ApplicationProvider
 import io.github.hackoilll000.trbflow.core.model.CommandType
 import io.github.hackoilll000.trbflow.core.model.ExecutionMode
@@ -33,6 +41,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.Robolectric
@@ -53,6 +62,9 @@ class AppWorkflowsTest {
     private lateinit var appsHelper: InstalledAppsHelper
     private lateinit var engine: NativeAndroidInteractionEngine
     private val emptyObs = ScreenObservation(ObservationSource.NONE)
+
+    @get:Rule
+    val composeRule = createAndroidComposeRule<MainActivity>()
 
     @Before
     fun setUp() {
@@ -78,14 +90,34 @@ class AppWorkflowsTest {
     }
 
     @Test
-    fun `main activity launches cleanly with zero crash or blank decor view`() {
-        val controller = Robolectric.buildActivity(MainActivity::class.java).setup()
-        shadowOf(Looper.getMainLooper()).idle()
-        val activity = controller.get()
-        assertNotNull(activity)
-        assertFalse(activity.isFinishing)
-        assertNotNull(activity.window?.decorView)
-        controller.pause().stop().destroy()
+    fun `main activity renders compose disclaimer and navigates all tabs cleanly`() {
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            runCatching { composeRule.onNodeWithText("Welcome to TRB Flow").assertIsDisplayed(); true }.getOrDefault(false)
+        }
+        composeRule.onNodeWithTag("accept_disclaimer_button").performClick()
+
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            runCatching { composeRule.onNodeWithText("TRB Flow Console").assertIsDisplayed(); true }.getOrDefault(false)
+        }
+
+        composeRule.onNodeWithText("Live").performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithText("Sculpted 3D AI Cursor").assertIsDisplayed()
+
+        composeRule.onNodeWithText("Models").performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithText("Offline AI & Voice Hub").assertIsDisplayed()
+
+        composeRule.onNodeWithText("Access").performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithText("1-Tap Guided Permission Setup").assertIsDisplayed()
+
+        composeRule.onNodeWithText("More").performClick()
+        composeRule.waitForIdle()
+        composeRule.onNode(hasScrollAction()).performScrollToNode(hasText("About & Creator Credits"))
+        composeRule.onNodeWithText("About & Creator Credits").assertIsDisplayed().performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithText("TRB Flow v1.0").assertIsDisplayed()
     }
 
     @Test

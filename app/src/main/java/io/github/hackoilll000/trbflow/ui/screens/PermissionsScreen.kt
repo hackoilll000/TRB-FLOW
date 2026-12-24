@@ -16,13 +16,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AccessibilityNew
-import androidx.compose.material.icons.filled.AutoFixHigh
-import androidx.compose.material.icons.filled.BatteryChargingFull
-import androidx.compose.material.icons.filled.Layers
-import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.Notifications
-import androidx.compose.material.icons.filled.Screenshot
 import androidx.compose.material3.Button
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
@@ -44,6 +38,7 @@ import io.github.hackoilll000.trbflow.core.permissions.RestrictedPermissionType
 import io.github.hackoilll000.trbflow.ui.FreefallViewModel
 import io.github.hackoilll000.trbflow.ui.components.PermissionSetupSheet
 import io.github.hackoilll000.trbflow.ui.components.TrbSectionCard
+import io.github.hackoilll000.trbflow.ui.theme.TrbIcons
 
 @Composable
 fun PermissionsScreen(viewModel: FreefallViewModel) {
@@ -104,7 +99,7 @@ fun PermissionsScreen(viewModel: FreefallViewModel) {
                 } else {
                     "Grants Microphone + Notifications in 1 tap, then guides Overlay & Accessibility. Standard Mode (Voice, Settings, Chrome, YouTube, Files, Research) works even without Accessibility."
                 },
-                icon = Icons.Filled.AutoFixHigh,
+                icon = TrbIcons.AutoFixHigh,
             ) {
                 Button(
                     modifier = Modifier
@@ -137,7 +132,7 @@ fun PermissionsScreen(viewModel: FreefallViewModel) {
             TrbSectionCard(
                 title = "Microphone (Voice Control)",
                 subtitle = if (snapshot.microphoneGranted) "Granted — offline Vosk & voice commands active" else "Needed for voice-to-action",
-                icon = Icons.Filled.Mic,
+                icon = TrbIcons.Mic,
             ) {
                 Button(onClick = { micLauncher.launch(Manifest.permission.RECORD_AUDIO) }) {
                     Text(if (snapshot.microphoneGranted) "Granted" else "Grant Microphone")
@@ -167,7 +162,7 @@ fun PermissionsScreen(viewModel: FreefallViewModel) {
                 } else {
                     "Required to tap buttons in ZArchiver, File Explorer, Gallery & type code automatically"
                 },
-                icon = Icons.Filled.AccessibilityNew,
+                icon = TrbIcons.AccessibilityNew,
             ) {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Button(onClick = {
@@ -194,7 +189,7 @@ fun PermissionsScreen(viewModel: FreefallViewModel) {
             TrbSectionCard(
                 title = "Display Over Other Apps (3D Cursor)",
                 subtitle = if (snapshot.overlayGranted) "Granted" else "Shows live 3D AI arrow cursor & top HUD pill above other apps",
-                icon = Icons.Filled.Layers,
+                icon = TrbIcons.Layers,
             ) {
                 Button(onClick = {
                     if (snapshot.overlayGranted) {
@@ -212,7 +207,7 @@ fun PermissionsScreen(viewModel: FreefallViewModel) {
             TrbSectionCard(
                 title = "Screen Observation (MediaProjection)",
                 subtitle = if (snapshot.screenCaptureActive) "Active — capturing visual context" else "Optional live screenshot sharing for Vision AI models",
-                icon = Icons.Filled.Screenshot,
+                icon = TrbIcons.Screenshot,
             ) {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                     if (snapshot.screenCaptureActive) {
@@ -231,7 +226,7 @@ fun PermissionsScreen(viewModel: FreefallViewModel) {
             TrbSectionCard(
                 title = "Unrestricted Background Battery",
                 subtitle = if (snapshot.batteryUnrestricted) "Unrestricted" else "Helps keep offline voice & long GGUF downloads alive",
-                icon = Icons.Filled.BatteryChargingFull,
+                icon = TrbIcons.BatteryChargingFull,
             ) {
                 OutlinedButton(onClick = {
                     val i = Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, "package:${context.packageName}".toUri())

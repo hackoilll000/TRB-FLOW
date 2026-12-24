@@ -12,8 +12,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Code
 import androidx.compose.material3.Button
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -33,6 +31,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.hackoilll000.trbflow.ui.FreefallViewModel
 import io.github.hackoilll000.trbflow.ui.components.TrbSectionCard
+import io.github.hackoilll000.trbflow.ui.theme.TrbIcons
 
 @Composable
 fun RepoScannerScreen(viewModel: FreefallViewModel) {
@@ -40,7 +39,7 @@ fun RepoScannerScreen(viewModel: FreefallViewModel) {
     val result by viewModel.repoScanResult.collectAsStateWithLifecycle()
     val error by viewModel.repoScanError.collectAsStateWithLifecycle()
     val loading by viewModel.repoScanLoading.collectAsStateWithLifecycle()
-    var urlInput by rememberSaveable { mutableStateOf("https://github.com/hackoilll000/TRB-Flow") }
+    var urlInput by rememberSaveable { mutableStateOf("https://github.com/hackoilll000/TRB-FLOW") }
 
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
@@ -51,7 +50,7 @@ fun RepoScannerScreen(viewModel: FreefallViewModel) {
             TrbSectionCard(
                 title = "Universal Repo & Release Scanner",
                 subtitle = "Scan GitHub, GitLab, or Codeberg URLs to inspect READMEs, GGUF files, and release APKs.",
-                icon = Icons.Filled.Code,
+                icon = TrbIcons.Code,
             ) {
                 OutlinedTextField(
                     value = urlInput,

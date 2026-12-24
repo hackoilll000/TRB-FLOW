@@ -9,11 +9,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Key
-import androidx.compose.material.icons.filled.RecordVoiceOver
-import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
@@ -32,6 +27,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.hackoilll000.trbflow.ui.FreefallViewModel
 import io.github.hackoilll000.trbflow.ui.components.TrbSectionCard
+import io.github.hackoilll000.trbflow.ui.theme.TrbIcons
 
 @Composable
 fun SettingsScreen(viewModel: FreefallViewModel) {
@@ -65,7 +61,7 @@ fun SettingsScreen(viewModel: FreefallViewModel) {
             TrbSectionCard(
                 title = "Voice & Wake-Word Engine",
                 subtitle = "Disable wake-word requirement for instant commands, or require \"fire / ops / trb / teddy\".",
-                icon = Icons.Filled.RecordVoiceOver,
+                icon = TrbIcons.RecordVoiceOver,
             ) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -108,7 +104,7 @@ fun SettingsScreen(viewModel: FreefallViewModel) {
             TrbSectionCard(
                 title = "AI Provider & Encrypted Keys",
                 subtitle = "API keys are stored exclusively inside Android Keystore EncryptedSharedPreferences.",
-                icon = Icons.Filled.Key,
+                icon = TrbIcons.Key,
             ) {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     viewModel.providers.forEach { p ->
@@ -165,7 +161,7 @@ fun SettingsScreen(viewModel: FreefallViewModel) {
         }
 
         item {
-            TrbSectionCard(title = "Safety Guardrails", icon = Icons.Filled.Shield) {
+            TrbSectionCard(title = "Safety Guardrails", icon = TrbIcons.Shield) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,

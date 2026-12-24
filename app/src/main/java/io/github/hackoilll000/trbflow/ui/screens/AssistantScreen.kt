@@ -29,16 +29,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Send
-import androidx.compose.material.icons.filled.Bolt
 import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.CloudDownload
-import androidx.compose.material.icons.filled.Layers
-import androidx.compose.material.icons.filled.Mic
-import androidx.compose.material.icons.filled.MicOff
-import androidx.compose.material.icons.filled.Pause
-import androidx.compose.material.icons.filled.RecordVoiceOver
-import androidx.compose.material.icons.filled.Stop
-import androidx.compose.material.icons.filled.Terminal
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -86,6 +77,7 @@ import io.github.hackoilll000.trbflow.ui.components.ConfirmationPromptDialog
 import io.github.hackoilll000.trbflow.ui.components.PermissionSetupSheet
 import io.github.hackoilll000.trbflow.ui.components.RiskBadge
 import io.github.hackoilll000.trbflow.ui.components.TrbSectionCard
+import io.github.hackoilll000.trbflow.ui.theme.TrbIcons
 
 @Composable
 fun AssistantScreen(
@@ -271,7 +263,7 @@ fun AssistantScreen(
                         voicePackState.isDownloading -> voicePackState.statusText
                         else -> "Install compact on-device voice & AI packs inside the app"
                     },
-                    icon = Icons.Filled.CloudDownload,
+                    icon = TrbIcons.CloudDownload,
                 ) {
                     if (downloadState.isDownloading) {
                         LinearProgressIndicator(
@@ -323,7 +315,7 @@ fun AssistantScreen(
             TrbSectionCard(
                 title = "Command & Offline Voice",
                 subtitle = voice.statusText,
-                icon = Icons.Filled.Bolt,
+                icon = TrbIcons.Bolt,
                 accentColor = if (voice.isListening) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.secondary,
             ) {
                 if (voice.isListening || voice.partialTranscript.isNotBlank()) {
@@ -418,7 +410,7 @@ fun AssistantScreen(
                     ) {
                         Box(contentAlignment = Alignment.Center) {
                             Icon(
-                                imageVector = if (voice.isListening) Icons.Filled.MicOff else Icons.Filled.Mic,
+                                imageVector = if (voice.isListening) TrbIcons.MicOff else TrbIcons.Mic,
                                 contentDescription = if (voice.isListening) "Stop listening" else "Start voice command",
                                 tint = micGlow,
                                 modifier = Modifier.size(24.dp),
@@ -458,7 +450,7 @@ fun AssistantScreen(
                     )
                     if (isBusy) {
                         IconButton(onClick = viewModel::togglePause) {
-                            Icon(Icons.Filled.Pause, contentDescription = "Pause execution")
+                            Icon(TrbIcons.Pause, contentDescription = "Pause execution")
                         }
                         Button(
                             onClick = viewModel::emergencyStop,
@@ -467,7 +459,7 @@ fun AssistantScreen(
                                 .height(48.dp)
                                 .testTag("emergency_stop_button"),
                         ) {
-                            Icon(Icons.Filled.Stop, contentDescription = "Emergency Stop", tint = Color.White)
+                            Icon(TrbIcons.Stop, contentDescription = "Emergency Stop", tint = Color.White)
                         }
                     }
                 }
@@ -500,7 +492,7 @@ fun AssistantScreen(
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
                     Icon(
-                        imageVector = Icons.Filled.RecordVoiceOver,
+                        imageVector = TrbIcons.RecordVoiceOver,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.size(16.dp),
@@ -522,7 +514,7 @@ fun AssistantScreen(
 
         // Execution Mode & Background Services Card
         item {
-            TrbSectionCard(title = "Execution Mode & Services", icon = Icons.Filled.Layers) {
+            TrbSectionCard(title = "Execution Mode & Services", icon = TrbIcons.Layers) {
                 Row(
                     modifier = Modifier.horizontalScroll(rememberScrollState()),
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -608,7 +600,7 @@ fun AssistantScreen(
             TrbSectionCard(
                 title = "Live Execution Feed",
                 subtitle = session.statusBanner,
-                icon = Icons.Filled.Terminal,
+                icon = TrbIcons.Terminal,
             ) {
                 if (session.events.isEmpty()) {
                     Text(

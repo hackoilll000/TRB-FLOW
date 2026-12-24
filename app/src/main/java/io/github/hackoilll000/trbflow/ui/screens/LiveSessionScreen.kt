@@ -9,9 +9,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Terminal
-import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
@@ -26,6 +23,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.hackoilll000.trbflow.ui.FreefallViewModel
 import io.github.hackoilll000.trbflow.ui.components.InteractiveCursorStage
 import io.github.hackoilll000.trbflow.ui.components.TrbSectionCard
+import io.github.hackoilll000.trbflow.ui.theme.TrbIcons
 
 @Composable
 fun LiveSessionScreen(viewModel: FreefallViewModel) {
@@ -51,7 +49,7 @@ fun LiveSessionScreen(viewModel: FreefallViewModel) {
             TrbSectionCard(
                 title = "Live Session State: ${session.sessionState.name}",
                 subtitle = session.statusBanner,
-                icon = Icons.Filled.Terminal,
+                icon = TrbIcons.Terminal,
             ) {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedButton(onClick = viewModel::togglePause) { Text("Pause / Resume") }
@@ -84,7 +82,7 @@ fun LiveSessionScreen(viewModel: FreefallViewModel) {
                 TrbSectionCard(
                     title = "Observed UI Tree (${obsNodes.size} nodes)",
                     subtitle = "Package: ${session.currentObservation?.activePackage.orEmpty()}",
-                    icon = Icons.Filled.Visibility,
+                    icon = TrbIcons.Visibility,
                 ) {}
             }
             items(obsNodes.take(20), key = { it.id }) { n ->

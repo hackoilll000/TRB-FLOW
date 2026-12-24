@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AdsClick
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilterChip
@@ -39,6 +38,7 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
+import io.github.hackoilll000.trbflow.ui.theme.TrbIcons
 
 @Composable
 fun InteractiveCursorStage(
@@ -75,7 +75,7 @@ fun InteractiveCursorStage(
     TrbSectionCard(
         title = "Sculpted 3D AI Cursor",
         subtitle = "Dual bevel planes, underside extrusion, elevation shadow & dual-layer trail.",
-        icon = Icons.Filled.AdsClick,
+        icon = TrbIcons.AdsClick,
     ) {
         Surface(
             modifier = Modifier

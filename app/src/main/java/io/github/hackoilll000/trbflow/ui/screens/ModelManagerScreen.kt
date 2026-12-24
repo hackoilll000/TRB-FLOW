@@ -15,9 +15,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.CloudDownload
 import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Memory
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
@@ -45,6 +43,7 @@ import io.github.hackoilll000.trbflow.R
 import io.github.hackoilll000.trbflow.ui.FreefallViewModel
 import io.github.hackoilll000.trbflow.ui.components.OfflineVoicePackCard
 import io.github.hackoilll000.trbflow.ui.components.TrbSectionCard
+import io.github.hackoilll000.trbflow.ui.theme.TrbIcons
 import java.util.Locale
 
 @Composable
@@ -93,7 +92,7 @@ fun ModelManagerScreen(viewModel: FreefallViewModel) {
         }
 
         item {
-            TrbSectionCard(title = "Local GGUF Runtime", subtitle = runtime.statusMessage, icon = Icons.Filled.Memory) {
+            TrbSectionCard(title = "Local GGUF Runtime", subtitle = runtime.statusMessage, icon = TrbIcons.Memory) {
                 if (runtime.loadedModelId != null) {
                     OutlinedButton(onClick = viewModel::unloadLocalModel) {
                         Text("Unload ${runtime.loadedModelName}")
@@ -131,7 +130,7 @@ fun ModelManagerScreen(viewModel: FreefallViewModel) {
             TrbSectionCard(
                 title = "Recommended Offline LLMs",
                 subtitle = "Verified compact GGUF models tailored for mobile RAM.",
-                icon = Icons.Filled.CloudDownload,
+                icon = TrbIcons.CloudDownload,
             ) {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     viewModel.recommendedModels.forEach { spec ->

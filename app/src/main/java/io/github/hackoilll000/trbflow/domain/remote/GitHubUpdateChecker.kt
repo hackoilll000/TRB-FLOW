@@ -22,8 +22,8 @@ data class AppUpdateInfo(
 ) {
     companion object {
         const val REPO_OWNER = "hackoilll000"
-        const val REPO_NAME = "TRB-Flow"
-        const val REPO_URL = "https://github.com/hackoilll000/TRB-Flow"
+        const val REPO_NAME = "TRB-FLOW"
+        const val REPO_URL = "https://github.com/hackoilll000/TRB-FLOW"
     }
 }
 

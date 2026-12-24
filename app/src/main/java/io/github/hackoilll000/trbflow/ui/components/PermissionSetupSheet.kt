@@ -15,12 +15,9 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.OpenInNew
-import androidx.compose.material.icons.filled.AdminPanelSettings
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material.icons.filled.Security
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -50,6 +47,7 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import io.github.hackoilll000.trbflow.core.permissions.RestrictedPermissionHelper
 import io.github.hackoilll000.trbflow.core.permissions.RestrictedPermissionType
+import io.github.hackoilll000.trbflow.ui.theme.TrbIcons
 
 /**
  * Guided Android 13+ Restricted Settings / Enhanced Confirmation onboarding sheet.
@@ -120,7 +118,7 @@ fun PermissionSetupSheet(
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 Icon(
-                    imageVector = Icons.Filled.Security,
+                    imageVector = TrbIcons.Security,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.size(26.dp),
@@ -163,7 +161,7 @@ fun PermissionSetupSheet(
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
                         Icon(
-                            imageVector = if (openedPermissionOnce) Icons.Filled.CheckCircle else Icons.Filled.AdminPanelSettings,
+                            imageVector = if (openedPermissionOnce) Icons.Filled.CheckCircle else TrbIcons.AdminPanelSettings,
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.size(20.dp),
@@ -201,7 +199,7 @@ fun PermissionSetupSheet(
                             .fillMaxWidth()
                             .testTag("setup_sheet_step1_button"),
                     ) {
-                        Icon(Icons.AutoMirrored.Filled.OpenInNew, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Icon(TrbIcons.OpenInNew, contentDescription = null, modifier = Modifier.size(18.dp))
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
                             text = if (openedAppInfo) {

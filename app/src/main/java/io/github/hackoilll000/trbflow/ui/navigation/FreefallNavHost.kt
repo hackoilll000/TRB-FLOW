@@ -16,13 +16,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Bolt
-import androidx.compose.material.icons.filled.Download
-import androidx.compose.material.icons.filled.GridView
-import androidx.compose.material.icons.filled.Security
 import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.filled.Stop
-import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -65,6 +59,7 @@ import io.github.hackoilll000.trbflow.ui.screens.PrivacySecurityScreen
 import io.github.hackoilll000.trbflow.ui.screens.RepoScannerScreen
 import io.github.hackoilll000.trbflow.ui.screens.SettingsScreen
 import io.github.hackoilll000.trbflow.ui.screens.TaskHistoryScreen
+import io.github.hackoilll000.trbflow.ui.theme.TrbIcons
 
 enum class TopRoute(val label: String) {
     ASSISTANT("Assistant"),
@@ -102,11 +97,11 @@ fun FreefallNavHost(viewModel: FreefallViewModel) {
     )
 
     val navItems = listOf(
-        TopRoute.ASSISTANT to Icons.Filled.Bolt,
-        TopRoute.LIVE to Icons.Filled.Visibility,
-        TopRoute.MODELS to Icons.Filled.Download,
-        TopRoute.PERMISSIONS to Icons.Filled.Security,
-        TopRoute.MORE to Icons.Filled.GridView,
+        TopRoute.ASSISTANT to TrbIcons.Bolt,
+        TopRoute.LIVE to TrbIcons.Visibility,
+        TopRoute.MODELS to TrbIcons.Download,
+        TopRoute.PERMISSIONS to TrbIcons.Security,
+        TopRoute.MORE to TrbIcons.GridView,
     )
 
     if (activeSubRoute != null) {
@@ -179,7 +174,7 @@ fun FreefallNavHost(viewModel: FreefallViewModel) {
                                         modifier = Modifier.testTag("topbar_emergency_stop"),
                                     ) {
                                         Icon(
-                                            imageVector = Icons.Filled.Stop,
+                                            imageVector = TrbIcons.Stop,
                                             contentDescription = "Emergency Stop",
                                             tint = MaterialTheme.colorScheme.error,
                                             modifier = Modifier.size(22.dp),

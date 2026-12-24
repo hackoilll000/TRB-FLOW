@@ -1,0 +1,77 @@
+name: Bug Report
+description: Report a bug, crash, Samsung Accessibility issue, or GGUF/Vosk error in TRB Flow Beta
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping improve **TRB Flow**! Please fill out the fields below—Samsung / OEM Accessibility logs are especially helpful during active Beta.
+  - type: input
+    id: device_brand
+    attributes:
+      label: Device Brand & Model
+      description: Example — Samsung Galaxy S24, Redmi Note 13, Pixel 8, OnePlus 12
+      placeholder: "e.g., Samsung Galaxy A54 (One UI 6.1)"
+    validations:
+      required: true
+  - type: dropdown
+    id: android_version
+    attributes:
+      label: Android Version
+      options:
+        - Android 16 / 17 (API 36-37)
+        - Android 15 (API 35)
+        - Android 14 (API 34)
+        - Android 13 (API 33)
+        - Android 12 (API 31-32)
+        - Android 10 - 11 (API 29-30)
+        - Android 7 - 9 (API 24-28)
+    validations:
+      required: true
+  - type: dropdown
+    id: device_ram
+    attributes:
+      label: Device RAM & Profile
+      options:
+        - 3 GB - 4 GB (Eco Profile)
+        - 6 GB (Balanced Profile)
+        - 8 GB+ (Performance Profile)
+    validations:
+      required: true
+  - type: dropdown
+    id: accessibility_status
+    attributes:
+      label: Accessibility Service Status (TRB Flow Interaction Engine)
+      options:
+        - Enabled cleanly
+        - Blocked by Android 13+ Restricted Settings
+        - Fails / greyed out on Samsung One UI
+        - Not enabled (Using Standard No-Accessibility Mode)
+    validations:
+      required: true
+  - type: input
+    id: app_version
+    attributes:
+      label: App Version & Install Source
+      placeholder: "v1.0.0 (Build 1) via GitHub Releases / Orion Store"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Describe the Bug & Steps to Reproduce
+      description: Include the exact voice/text command, model (.gguf / Vosk pack), and what happened.
+      placeholder: |
+        1. Open TRB Flow...
+        2. Tap / say...
+        3. Observed...
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Sanitized Diagnostics / Logs (Optional)
+      description: Paste logs from More -> Device Diagnostics. Never include private API keys.
+      render: shell

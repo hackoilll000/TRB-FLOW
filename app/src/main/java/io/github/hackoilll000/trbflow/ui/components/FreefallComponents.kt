@@ -12,8 +12,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.NewReleases
-import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -36,6 +34,7 @@ import androidx.compose.ui.unit.dp
 import io.github.hackoilll000.trbflow.core.model.ExecutionConfirmationRequest
 import io.github.hackoilll000.trbflow.core.model.RiskLevel
 import io.github.hackoilll000.trbflow.domain.remote.AppUpdateInfo
+import io.github.hackoilll000.trbflow.ui.theme.TrbIcons
 
 @Composable
 fun TrbSectionCard(
@@ -116,7 +115,7 @@ fun ConfirmationPromptDialog(
         onDismissRequest = { onDecision(false) },
         icon = {
             Icon(
-                imageVector = if (request.decision.riskLevel == RiskLevel.HIGH) Icons.Filled.Warning else Icons.Filled.Shield,
+                imageVector = if (request.decision.riskLevel == RiskLevel.HIGH) Icons.Filled.Warning else TrbIcons.Shield,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.primary,
             )
@@ -173,7 +172,7 @@ fun AppUpdateBanner(
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
             Row(modifier = Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Filled.NewReleases, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                Icon(TrbIcons.NewReleases, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
                 Spacer(modifier = Modifier.width(8.dp))
                 Column {
                     Text("Update v${updateInfo.latestVersion} available", style = MaterialTheme.typography.titleMedium)

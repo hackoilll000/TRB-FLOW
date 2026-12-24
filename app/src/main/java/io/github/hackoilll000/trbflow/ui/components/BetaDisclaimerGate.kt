@@ -10,8 +10,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Security
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -22,6 +20,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import io.github.hackoilll000.trbflow.ui.theme.TrbIcons
 
 @Composable
 fun BetaDisclaimerGate(onAccept: () -> Unit) {
@@ -38,7 +37,7 @@ fun BetaDisclaimerGate(onAccept: () -> Unit) {
             verticalArrangement = Arrangement.Center,
         ) {
             Icon(
-                imageVector = Icons.Filled.Security,
+                imageVector = TrbIcons.Security,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.primary,
             )

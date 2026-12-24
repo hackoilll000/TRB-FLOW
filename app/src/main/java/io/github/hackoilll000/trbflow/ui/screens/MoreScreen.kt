@@ -15,11 +15,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Build
-import androidx.compose.material.icons.filled.Code
-import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.RocketLaunch
-import androidx.compose.material.icons.filled.Security
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -29,6 +25,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
+import io.github.hackoilll000.trbflow.ui.theme.TrbIcons
 
 data class MoreRouteItem(
     val title: String,
@@ -47,11 +44,11 @@ fun MoreScreen(
     onOpenAbout: () -> Unit,
 ) {
     val entries = listOf(
-        MoreRouteItem("Task History", "Audit trail of voice & text automations", Icons.Filled.History, onOpenHistory),
-        MoreRouteItem("Universal Repo Scanner", "Inspect GitHub, GitLab & Codeberg releases", Icons.Filled.Code, onOpenScanner),
+        MoreRouteItem("Task History", "Audit trail of voice & text automations", TrbIcons.History, onOpenHistory),
+        MoreRouteItem("Universal Repo Scanner", "Inspect GitHub, GitLab & Codeberg releases", TrbIcons.Code, onOpenScanner),
         MoreRouteItem("Device Diagnostics", "RAM tier, CPU ABI & runtime telemetry", Icons.Filled.Build, onOpenDiagnostics),
-        MoreRouteItem("Privacy & Security", "Zero-trust permissions, keystore & Play Protect hardening", Icons.Filled.Security, onOpenPrivacy),
-        MoreRouteItem("Setup Walkthrough", "Quick guide to ZArchiver coding & offline voice", Icons.Filled.RocketLaunch, onOpenOnboarding),
+        MoreRouteItem("Privacy & Security", "Zero-trust permissions, keystore & Play Protect hardening", TrbIcons.Security, onOpenPrivacy),
+        MoreRouteItem("Setup Walkthrough", "Quick guide to ZArchiver coding & offline voice", TrbIcons.RocketLaunch, onOpenOnboarding),
         MoreRouteItem("About & Creator Credits", "Ayush Mondal • @trbfireops • TRB Flow", Icons.Filled.Info, onOpenAbout),
     )
 

@@ -1,0 +1,25 @@
+name: Feature Request
+description: Suggest an offline AI capability, GGUF preset, voice command, or UI improvement for TRB Flow
+title: "[Feature]: "
+labels:
+  - enhancement
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Feature Summary
+      description: Clearly describe what you would like TRB Flow to support.
+    validations:
+      required: true
+  - type: textarea
+    id: motivation
+    attributes:
+      label: Why It Helps
+      description: How would this improve offline AI control, Vosk voice commands, 3D AI cursor UX, or app automation?
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional Context
+      description: Links, Hugging Face GGUF repos, or mockups (optional).

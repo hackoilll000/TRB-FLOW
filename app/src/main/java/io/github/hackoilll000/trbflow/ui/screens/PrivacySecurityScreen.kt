@@ -6,13 +6,12 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Security
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import io.github.hackoilll000.trbflow.ui.components.TrbSectionCard
+import io.github.hackoilll000.trbflow.ui.theme.TrbIcons
 
 @Composable
 fun PrivacySecurityScreen() {
@@ -25,7 +24,7 @@ fun PrivacySecurityScreen() {
             TrbSectionCard(
                 title = "Privacy & Play Protect Architecture",
                 subtitle = "Minimal permissions, scoped MediaStore storage, and keystore encryption.",
-                icon = Icons.Filled.Security,
+                icon = TrbIcons.Security,
             ) {
                 Text("• Removed Permissions: READ_SMS, RECEIVE_SMS, SEND_SMS, READ_CALL_LOG, BIND_NOTIFICATION_LISTENER_SERVICE, REQUEST_INSTALL_PACKAGES, QUERY_ALL_PACKAGES, and legacy broad external storage.")
                 Spacer(modifier = Modifier.height(6.dp))

@@ -1,7 +1,8 @@
-TRB Flow is an offline-first Android AI mobile assistant created by AYUSH MONDAL (TRB FireOps / @trbfireops, part of the TRB Flow & SkyDrive open-source ecosystem), featuring customizable multi-wake-word offline voice control (fire, ops, trb, teddy), on-device GGUF language models via llamacpp-kotlin, background Vosk speech-to-text, a sculpted 3D AI cursor overlay, scoped-storage file/note creation, ZArchiver live code writer with No-Accessibility Clipboard fallback, YouTube/Chrome search & multitasking, and a Universal Repository APK Scanner for GitHub, GitLab, and Codeberg.
+TRB Flow is a $0, 100% offline OpenAI Skydive alternative for Android created by Ayush Mondal (TRB FireOps / @trbfireops), featuring customizable multi-wake-word offline Vosk voice control (fire, ops, trb, teddy) in English, Hindi, and Hinglish, single-file quantized GGUF LLMs via llama.cpp (llamacpp-kotlin), an 8x Parallel Range Downloader with SafetyGate & SHA-256 checks, a sculpted 3D AI cursor overlay, scoped-storage file/note creation, ZArchiver live code writer with No-Accessibility Clipboard fallback, YouTube/Chrome search & multitasking, and a Universal Repository APK Scanner for GitHub, GitLab, and Codeberg.
 
-GitHub: https://github.com/hackoilll000/TRB-Flow
+GitHub: https://github.com/hackoilll000/TRB-FLOW
+Also available on Orion Store
 YouTube: https://youtube.com/@trbfireops?sub_confirmation=1
 Creator Website: https://ayushmondal.cyou
 
-Supports Android 7.0 (API 24) to Android 16+ (API 37). Zero account or cloud API key required for offline AI and voice control.
+Supports Android 7.0 (API 24) to Android 16+ (API 37). Zero cloud subscription or API key required for offline AI and voice control.

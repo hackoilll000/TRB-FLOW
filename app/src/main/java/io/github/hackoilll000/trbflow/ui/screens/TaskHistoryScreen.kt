@@ -11,7 +11,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.History
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -28,6 +27,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.hackoilll000.trbflow.ui.FreefallViewModel
 import io.github.hackoilll000.trbflow.ui.components.TrbSectionCard
+import io.github.hackoilll000.trbflow.ui.theme.TrbIcons
 import java.text.SimpleDateFormat
 import java.util.Date
 
@@ -46,7 +46,7 @@ fun TaskHistoryScreen(viewModel: FreefallViewModel) {
             TrbSectionCard(
                 title = "Task Execution History",
                 subtitle = "${tasks.size} recorded automation(s)",
-                icon = Icons.Filled.History,
+                icon = TrbIcons.History,
             ) {
                 if (tasks.isNotEmpty()) {
                     OutlinedButton(onClick = viewModel::clearAllTasks) {

@@ -7,14 +7,13 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.RocketLaunch
 import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import io.github.hackoilll000.trbflow.ui.components.TrbSectionCard
+import io.github.hackoilll000.trbflow.ui.theme.TrbIcons
 
 @Composable
 fun OnboardingScreen(onDone: () -> Unit) {
@@ -27,7 +26,7 @@ fun OnboardingScreen(onDone: () -> Unit) {
             TrbSectionCard(
                 title = "1. Grant Accessibility & Mic",
                 subtitle = "So TRB Flow hears your voice offline and taps ZArchiver / File Explorer.",
-                icon = Icons.Filled.RocketLaunch,
+                icon = TrbIcons.RocketLaunch,
             ) {
                 Text("Open Permissions → Enable Microphone & TRB Flow Accessibility Service.")
             }
