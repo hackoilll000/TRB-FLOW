@@ -27,10 +27,16 @@ class ModelDownloadService : Service() {
         val label = intent?.getStringExtra(EXTRA_LABEL) ?: getString(R.string.notif_download_title)
         val progress = intent?.getIntExtra(EXTRA_PROGRESS, -1) ?: -1
         val notif = buildNotification(label, progress)
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            startForeground(NOTIF_ID, notif, ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC)
-        } else {
-            startForeground(NOTIF_ID, notif)
+        val started = runCatching {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                startForeground(NOTIF_ID, notif, ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC)
+            } else {
+                startForeground(NOTIF_ID, notif)
+            }
+            true
+        }.getOrDefault(false)
+        if (!started) {
+            stopSelf()
         }
         return START_NOT_STICKY
     }

@@ -182,11 +182,11 @@ fun PermissionSetupSheet(
                     Text(
                         text = when (permissionType) {
                             RestrictedPermissionType.ACCESSIBILITY ->
-                                "Tap below to open Accessibility Settings, find \"TRB Flow Interaction Engine\", and tap the switch once. If Android shows \"App was denied access\", tap OK and return here — doing that once unlocks Step 2."
+                                "Tap below → Accessibility → \"TRB Flow Interaction Engine\" → tap switch once.\nAgar Android \"App was denied access / Restricted setting\" dikhaye, OK tap karke wapas aayein (is se Step 2 unlock hoga)."
                             RestrictedPermissionType.SYSTEM_ALERT_WINDOW ->
-                                "Tap below to open Display over other apps, select \"TRB Flow\", and toggle it on. If Android blocks it with a Restricted Settings notice, tap OK and return here to unlock Step 2."
+                                "Tap below → Display over other apps → \"TRB Flow\" ko ON karein.\nAgar Restricted Settings block dikhe, OK tap karke wapas aayein to unlock Step 2."
                             RestrictedPermissionType.NOTIFICATION_LISTENER ->
-                                "Tap below to open Notification Access, select \"TRB Flow\", and tap Allow once. If blocked as restricted, tap OK and return here."
+                                "Tap below → Notification Access → \"TRB Flow\" ko Allow karein."
                         },
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -239,14 +239,14 @@ fun PermissionSetupSheet(
                                 modifier = Modifier.size(20.dp),
                             )
                             Text(
-                                text = "Step 2: Allow Restricted Settings in App Info",
+                                text = "Step 2: Unlock Restricted Settings (Android 13+)",
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.SemiBold,
                             )
                         }
 
                         Text(
-                            text = "Saw \"App was denied access\"? That is normal for sideloaded APKs on Android 13+. Unlock it in App Info:",
+                            text = "Note: Android OS blocks auto-bypass for security. Follow these 10-sec official steps:",
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onPrimaryContainer,
                         )
@@ -257,15 +257,11 @@ fun PermissionSetupSheet(
                                 style = MaterialTheme.typography.bodyMedium,
                             )
                             Text(
-                                text = "2. Tap the top-right three-dot menu (⋮) — or scroll to the very bottom on Xiaomi/Realme/Samsung OEM skins.",
+                                text = "2. Stock/Samsung/Pixel: Tap top-right 3-dot menu (⋮) → \"Allow restricted settings\".\nXiaomi/Redmi/Realme/Vivo: Scroll to bottom → tap \"Allow restricted settings\".",
                                 style = MaterialTheme.typography.bodyMedium,
                             )
                             Text(
-                                text = "3. Tap \"Allow restricted settings\" and verify your screen lock (PIN / fingerprint).",
-                                style = MaterialTheme.typography.bodyMedium,
-                            )
-                            Text(
-                                text = "4. Return here and tap \"Return to ${permissionType.displayTitle}\" above to flip the toggle ON.",
+                                text = "3. Verify PIN / Fingerprint, return here & toggle ON.\n(Without Accessibility: Voice, Settings, Chrome, YouTube, Files & Clipboard Coder STILL work!)",
                                 style = MaterialTheme.typography.bodyMedium,
                             )
                         }

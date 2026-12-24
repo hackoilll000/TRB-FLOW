@@ -143,6 +143,11 @@ class AppWorkflowsTest {
             val pyFile = File(fileCreator.workspaceDir(), "trb_calculator.py")
             assertTrue(pyFile.exists())
             assertTrue(pyFile.readText().contains("def calculate"))
+            val cb = app.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
+            assertTrue(cb.primaryClip?.getItemAt(0)?.text?.toString()?.contains("def calculate") == true)
+            val docRes = fileCreator.createDocument("safe_share.txt", "hello")
+            assertTrue(docRes.isSuccess)
+            assertTrue(docRes.getOrThrow().mediaStoreUri?.scheme != "file")
         }
     }
 

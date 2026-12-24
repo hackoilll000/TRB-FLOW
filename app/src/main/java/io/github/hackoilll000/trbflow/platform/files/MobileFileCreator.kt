@@ -7,6 +7,7 @@ import android.net.Uri
 import android.os.Build
 import android.os.Environment
 import android.provider.MediaStore
+import androidx.core.content.FileProvider
 import io.github.hackoilll000.trbflow.core.logging.SanitizedLogger
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -33,11 +34,11 @@ class MobileFileCreator(private val context: Context) {
             val internalFile = File(workspaceDir(), safeName).apply {
                 writeText(content)
             }
-            val uri = saveToSharedDocuments(safeName, content, subFolder)
-            val displayPath = if (uri != null) {
+            val uri = saveToSharedDocuments(safeName, content, subFolder) ?: getProviderUri(internalFile)
+            val displayPath = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && uri != null) {
                 "Documents/$subFolder/$safeName"
             } else {
-                internalFile.absolutePath
+                "Files/$safeName"
             }
             SanitizedLogger.i("MobileFileCreator", "Saved file $safeName (${content.length} chars) -> $displayPath")
             SavedDocumentResult(
@@ -50,7 +51,7 @@ class MobileFileCreator(private val context: Context) {
     }
 
     fun tryOpenFileForEditing(uri: Uri?): Boolean {
-        if (uri == null) return false
+        if (uri == null || uri.scheme == "file") return false
         return runCatching {
             val editIntent = Intent(Intent.ACTION_EDIT).apply {
                 setDataAndType(uri, "text/plain")
@@ -65,6 +66,10 @@ class MobileFileCreator(private val context: Context) {
             true
         }.getOrDefault(false)
     }
+
+    private fun getProviderUri(file: File): Uri? = runCatching {
+        FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
+    }.getOrNull()
 
     private fun saveToSharedDocuments(fileName: String, content: String, subFolder: String): Uri? {
         return runCatching {
@@ -89,7 +94,7 @@ class MobileFileCreator(private val context: Context) {
                 val docs = context.getExternalFilesDir(Environment.DIRECTORY_DOCUMENTS) ?: workspaceDir()
                 val out = File(File(docs, subFolder).apply { mkdirs() }, fileName)
                 out.writeText(content)
-                Uri.fromFile(out)
+                getProviderUri(out)
             }
         }.getOrNull()
     }

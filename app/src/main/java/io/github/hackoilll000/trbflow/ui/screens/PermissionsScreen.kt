@@ -13,9 +13,11 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AccessibilityNew
+import androidx.compose.material.icons.filled.AutoFixHigh
 import androidx.compose.material.icons.filled.BatteryChargingFull
 import androidx.compose.material.icons.filled.Layers
 import androidx.compose.material.icons.filled.Mic
@@ -32,9 +34,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import io.github.hackoilll000.trbflow.core.permissions.PermissionStatusHelper
 import io.github.hackoilll000.trbflow.core.permissions.RestrictedPermissionHelper
 import io.github.hackoilll000.trbflow.core.permissions.RestrictedPermissionType
 import io.github.hackoilll000.trbflow.ui.FreefallViewModel
@@ -52,6 +56,16 @@ fun PermissionsScreen(viewModel: FreefallViewModel) {
     }
     val notifLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
         viewModel.refreshDiagnostics()
+    }
+    val multiRuntimeLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestMultiplePermissions(),
+    ) {
+        viewModel.refreshDiagnostics()
+        val latest = PermissionStatusHelper.inspect(context)
+        when {
+            !latest.overlayGranted -> activeSetupPermission = RestrictedPermissionType.SYSTEM_ALERT_WINDOW
+            !latest.accessibilityEnabled -> activeSetupPermission = RestrictedPermissionType.ACCESSIBILITY
+        }
     }
     val projectionLauncher = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { res ->
         if (res.resultCode == Activity.RESULT_OK && res.data != null) {
@@ -78,6 +92,47 @@ fun PermissionsScreen(viewModel: FreefallViewModel) {
         contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
+        item {
+            val allCoreReady = snapshot.microphoneGranted &&
+                snapshot.notificationsGranted &&
+                snapshot.overlayGranted &&
+                snapshot.accessibilityEnabled
+            TrbSectionCard(
+                title = "1-Tap Guided Permission Setup",
+                subtitle = if (allCoreReady) {
+                    "All permissions ready across Android 7–16+!"
+                } else {
+                    "Grants Microphone + Notifications in 1 tap, then guides Overlay & Accessibility. Standard Mode (Voice, Settings, Chrome, YouTube, Files, Research) works even without Accessibility."
+                },
+                icon = Icons.Filled.AutoFixHigh,
+            ) {
+                Button(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("one_tap_setup_permissions_button"),
+                    onClick = {
+                        val runtimeToRequest = buildList {
+                            if (!snapshot.microphoneGranted) add(Manifest.permission.RECORD_AUDIO)
+                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && !snapshot.notificationsGranted) {
+                                add(Manifest.permission.POST_NOTIFICATIONS)
+                            }
+                        }.toTypedArray()
+                        if (runtimeToRequest.isNotEmpty()) {
+                            multiRuntimeLauncher.launch(runtimeToRequest)
+                        } else if (!snapshot.overlayGranted) {
+                            activeSetupPermission = RestrictedPermissionType.SYSTEM_ALERT_WINDOW
+                        } else if (!snapshot.accessibilityEnabled) {
+                            activeSetupPermission = RestrictedPermissionType.ACCESSIBILITY
+                        } else {
+                            viewModel.refreshDiagnostics()
+                        }
+                    },
+                ) {
+                    Text(if (allCoreReady) "All Permissions Ready ✓" else "Auto-Start All Permissions Setup")
+                }
+            }
+        }
+
         item {
             TrbSectionCard(
                 title = "Microphone (Voice Control)",

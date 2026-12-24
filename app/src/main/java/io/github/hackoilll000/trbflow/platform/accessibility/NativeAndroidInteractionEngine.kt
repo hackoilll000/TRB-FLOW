@@ -1,6 +1,8 @@
 package io.github.hackoilll000.trbflow.platform.accessibility
 
 import android.accessibilityservice.AccessibilityService
+import android.content.ClipData
+import android.content.ClipboardManager
 import android.content.Context
 import android.speech.tts.TextToSpeech
 import io.github.hackoilll000.trbflow.core.logging.SanitizedLogger
@@ -276,14 +278,20 @@ class NativeAndroidInteractionEngine(
             return ActionResult(true, automationMsg)
         }
 
-        // Otherwise open ZArchiver or system text editor with the saved file
+        // Without Accessibility: copy code to Clipboard + open ZArchiver or safe text editor
+        withContext(Dispatchers.Main) {
+            runCatching {
+                val cb = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
+                cb?.setPrimaryClip(ClipData.newPlainText(saved.fileName, code))
+            }
+        }
         val explorerLaunched = appsHelper.launchBestMatch(explorerHint).isSuccess
         if (!explorerLaunched) {
             fileCreator.tryOpenFileForEditing(saved.mediaStoreUri)
         }
         return ActionResult(
             true,
-            "Saved ${saved.displayPath}. Opened $explorerHint (turn on Accessibility for live ZArchiver + typing).",
+            "Saved ${saved.displayPath} & copied code to clipboard (opened $explorerHint; paste directly or enable Accessibility for auto-typing).",
         )
     }
 
