@@ -14,11 +14,17 @@
     <string name="notif_channel_voice_name">Offline Voice Control</string>
     <string name="notif_channel_voice_desc">Visible indicator while TRB Flow listens offline in the background for wake words and commands.</string>
     <string name="notif_voice_title">TRB Flow Offline Voice Listening</string>
+    <string name="notif_voice_subtitle">Say a command or wake word anytime — offline ready.</string>
     <string name="notif_voice_paused">TRB Flow Voice Paused</string>
     <string name="notif_channel_overlay_name">Floating AI Control Pill</string>
     <string name="notif_channel_overlay_desc">Keeps the draggable AI quick-control pill and cursor layer alive across apps.</string>
     <string name="notif_overlay_title">TRB Flow Overlay Active</string>
     <string name="notif_overlay_text">Tap pill to control voice, cursor preview, or emergency stop.</string>
+    <string name="overlay_ready_label">TRB Flow • Ready</string>
+    <string name="overlay_status_format">TRB • %1$s</string>
+    <string name="overlay_mic_btn"> MIC </string>
+    <string name="overlay_stop_btn"> STOP </string>
+    <string name="overlay_stopped_label">TRB • Stopped</string>
     <string name="action_stop">Stop</string>
     <string name="action_confirm">Confirm</string>
     <string name="action_cancel">Cancel</string>

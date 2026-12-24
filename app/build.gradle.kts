@@ -85,7 +85,20 @@ android {
   }
   packaging {
     jniLibs {
-      excludes += listOf("**/x86/librnllama.so")
+      useLegacyPackaging = true
+      excludes += listOf(
+        "**/mips/**",
+        "**/mips64/**",
+        "**/armeabi/**",
+        "**/x86/**",
+        "**/armeabi-v7a/libvosk.so",
+        "**/armeabi-v7a/librnllama.so",
+        "**/arm64-v8a/librnllama_v8_2_i8mm.so",
+        "**/arm64-v8a/librnllama_v8_2_dotprod_i8mm.so",
+        "**/arm64-v8a/librnllama_v8_2.so",
+        "**/arm64-v8a/librnllama_v8.so",
+        "**/x86_64/librnllama_x86_64.so",
+      )
       pickFirsts += listOf("lib/**/libc++_shared.so")
     }
   }

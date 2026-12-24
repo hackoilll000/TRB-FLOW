@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- Enforce HTTPS for all remote servers (Hugging Face, GitHub, AI providers) -->
+    <base-config cleartextTrafficPermitted="false" />
+    <!-- Allow loopback-only HTTP strictly for local/tunneled inference servers (Ollama, LM Studio, vLLM) -->
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">localhost</domain>
+        <domain includeSubdomains="false">127.0.0.1</domain>
+    </domain-config>
+</network-security-config>
