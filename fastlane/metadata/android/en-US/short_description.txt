@@ -1,1 +1,1 @@
-Offline AI assistant, 3D voice cursor, turbo model downloader & APK repo scanner
+Offline AI Android assistant, local GGUF LLM, Vosk voice control & 3D AI cursor
