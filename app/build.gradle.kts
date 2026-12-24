@@ -1,4 +1,18 @@
 import com.google.gms.googleservices.GoogleServicesPlugin.MissingGoogleServicesStrategy
+import java.util.Properties
+
+val localProperties = Properties().apply {
+  val localFile = rootProject.file("local.properties")
+  if (localFile.isFile) {
+    localFile.inputStream().use(::load)
+  }
+}
+
+fun signingProp(envKey: String, propKey: String = envKey, fallbackEnvKey: String? = null): String? {
+  return System.getenv(envKey)?.takeIf { it.isNotBlank() }
+    ?: fallbackEnvKey?.let { System.getenv(it)?.takeIf { v -> v.isNotBlank() } }
+    ?: localProperties.getProperty(propKey)?.takeIf { it.isNotBlank() }
+}
 
 plugins {
   alias(libs.plugins.android.application)
@@ -9,11 +23,11 @@ plugins {
 }
 
 android {
-  namespace = "com.example"
+  namespace = "io.github.hackoilll000.trbflow"
   compileSdk { version = release(37) { minorApiLevel = 0 } }
 
   defaultConfig {
-    applicationId = "com.aistudio.freefall.vqkrmx"
+    applicationId = "io.github.hackoilll000.trbflow"
     minSdk = 24
     targetSdk = 37
     versionCode = 1
@@ -26,11 +40,11 @@ android {
   // and updating Android apps in AI Studio.
   signingConfigs {
     create("release") {
-      val keystorePath = System.getenv("KEYSTORE_PATH") ?: "${rootDir}/my-upload-key.jks"
+      val keystorePath = signingProp("KEYSTORE_PATH") ?: "${rootDir}/my-upload-key.jks"
       storeFile = file(keystorePath)
-      storePassword = System.getenv("STORE_PASSWORD")
-      keyAlias = "upload"
-      keyPassword = System.getenv("KEY_PASSWORD")
+      storePassword = signingProp("KEYSTORE_PASSWORD", fallbackEnvKey = "STORE_PASSWORD")
+      keyAlias = signingProp("KEY_ALIAS") ?: "upload"
+      keyPassword = signingProp("KEY_PASSWORD")
     }
     create("debugConfig") {
       storeFile = file("${rootDir}/debug.keystore")

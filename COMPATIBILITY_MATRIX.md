@@ -1,6 +1,6 @@
 # Universal Open-Source Android Distribution Compatibility Matrix
 
-This audit reflects the **actual current technical state** of TRB Flow (`com.aistudio.freefall.vqkrmx`, `minSdk = 24`, `targetSdk = 37`). No fake approvals or invented scores are reported.
+This audit reflects the **actual current technical state** of TRB Flow (`io.github.hackoilll000.trbflow`, `minSdk = 24`, `targetSdk = 37`). No fake approvals or invented scores are reported.
 
 | Platform | Source Compatibility | Binary Format | Update Support | Current Status / Blockers |
 | --- | --- | --- | --- | --- |

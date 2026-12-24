@@ -26,4 +26,5 @@
     <string name="action_resume">Resume</string>
     <string name="emergency_stop_label">Emergency Stop</string>
     <string name="firebase_declined_notice">Built-in Google Gemini requires Firebase AI Logic, which was declined during setup. Configure OpenAI, Anthropic, OpenRouter, Ollama, LM Studio, vLLM, or a custom endpoint—or browse Hugging Face GGUF models.</string>
+    <string name="qs_tile_voice_label">TRB Flow Voice</string>
 </resources>

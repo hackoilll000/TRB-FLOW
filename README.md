@@ -37,7 +37,7 @@
 
 - **App Name:** `TRB Flow`
 - **Build Variant:** `debug`
-- **Package ID:** `com.aistudio.freefall.vqkrmx`
+- **Package ID:** `io.github.hackoilll000.trbflow`
 - **Current Version:** `1.0` (`versionCode = 1`)
 - **Minimum Android:** Android 7.0 (API 24)
 - **Target / Compile SDK:** API 37

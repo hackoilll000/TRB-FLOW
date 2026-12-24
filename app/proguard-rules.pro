@@ -18,9 +18,9 @@
 -dontwarn com.sun.jna.**
 
 # Keep core serialized models, Room entities, and security integrity guard constants
--keep class com.example.core.model.** { *; }
--keep class com.example.core.database.** { *; }
--keep class com.example.core.security.AppIntegrityGuard { *; }
+-keep class io.github.hackoilll000.trbflow.core.model.** { *; }
+-keep class io.github.hackoilll000.trbflow.core.database.** { *; }
+-keep class io.github.hackoilll000.trbflow.core.security.AppIntegrityGuard { *; }
 
 # Moshi generated adapters & reflection
 -keepclassmembers class * {
